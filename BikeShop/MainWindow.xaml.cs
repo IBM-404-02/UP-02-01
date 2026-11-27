@@ -49,6 +49,14 @@ namespace BikeShop
 
             MessageBox.Show($"Вход выполнен. Роль:{user.Roles.RoleName}");
         }
+
+        private void GuestButton_Click(Object sender, RoutedEventArgs e)
+        {
+            CatalogWindow catalogWindow = new CatalogWindow();
+            catalogWindow.Show();
+            Close();
+        }
+
        
     }
 }

@@ -29,7 +29,8 @@
                     Click="LoginButton_Click"/>
 
             <Button Content="Войти как гость"
-                    Padding="8" />
+                    Padding="8"
+                    Click="GuestButton_Click"/>
         </StackPanel>
     </Grid>
 </Window>
