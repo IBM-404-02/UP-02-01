@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Data.Entity;
 
 namespace BikeShop
 {
@@ -24,5 +25,30 @@ namespace BikeShop
         {
             InitializeComponent();
         }
+
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            string login = LoginTextBox.Text.Trim();
+            string password = LoginPasswordBox.Password;
+
+            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Введите логин и пароль.");
+                return;
+            }
+
+            var user = Core.Context.Users
+                .Include(item => item.Roles)
+                .FirstOrDefault(item => item.Login == login);
+
+            if (user == null || user.Password != password)
+            {
+                MessageBox.Show("Неверный логин или пароль.");
+                return;
+            }
+
+            MessageBox.Show($"Вход выполнен. Роль:{user.Roles.RoleName}");
+        }
+       
     }
 }

@@ -7,6 +7,29 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        
+        <StackPanel Width="280"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+            <TextBlock Text="Вход в BikeShop"
+                       FontSize="24"
+                       Margin="0,0,0,20" />
+
+            <TextBlock Text="Логин" />
+            <TextBox x:Name="LoginTextBox"
+                     Margin="0,4,0,12" />
+
+            <TextBlock Text="Пароль" />
+            <PasswordBox x:Name="LoginPasswordBox"
+                         Margin="0,4,0,16" />
+
+            <Button Content="Войти" 
+                    Padding="8"
+                    Margin="0,0,0,8" 
+                    Click="LoginButton_Click"/>
+
+            <Button Content="Войти как гость"
+                    Padding="8" />
+        </StackPanel>
     </Grid>
 </Window>
