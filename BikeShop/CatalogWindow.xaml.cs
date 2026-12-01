@@ -23,7 +23,7 @@ namespace BikeShop
         {
             InitializeComponent();
             var products = Core.Context.Products.ToList();
-            ProductsListView.ItemsSource = products;
+            DataContext = products;
         }
     }
 }

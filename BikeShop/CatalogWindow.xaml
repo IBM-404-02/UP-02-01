@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Каталог велосипедов" Height="450" Width="800">
     <Grid>
-        <ListView x:Name="ProductsListView" Margin="16">
+        <ListView ItemsSource="{Binding}" Margin="16">
             <ListView.View>
                 <GridView>
                     <GridViewColumn Header="Название"
