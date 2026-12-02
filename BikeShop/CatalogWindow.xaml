@@ -5,19 +5,45 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BikeShop"
         mc:Ignorable="d"
-        Title="Каталог велосипедов" Height="450" Width="800">
-    <Grid>
-        <ListView ItemsSource="{Binding}" Margin="16">
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Название"
-                                    DisplayMemberBinding="{Binding ProductName}" />
-                    <GridViewColumn Header="Цена"
-                                    DisplayMemberBinding="{Binding Price}" />
-                    <GridViewColumn Header="На складе"
-                                    DisplayMemberBinding="{Binding StockQuantity}" />
-                </GridView>
-            </ListView.View>
-        </ListView>
-    </Grid>
+        Title="Каталог велосипедов" Height="500" Width="850" FontFamily="Arial"
+        Language="ru-RU" Background="White">
+    <Window.Resources>
+        <ResourceDictionary Source="CatalogStyles.xaml" />
+    </Window.Resources>
+    <ListView ItemsSource="{Binding}" Margin="12" BorderThickness="0"
+              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListView.ItemTemplate>
+            <DataTemplate>
+                <Border Style="{StaticResource ProductCard}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="125" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="100" />
+                        </Grid.ColumnDefinitions>
+                        <Image Source="{Binding PhotoPath}" Height="100" Stretch="Uniform" />
+                        <StackPanel Grid.Column="1" Margin="12,0">
+                            <TextBlock FontWeight="Bold" TextWrapping="Wrap"><Run Text="{Binding Categories.CategoryName, Mode=OneWay}" /> | <Run Text="{Binding ProductName, Mode=OneWay}" /></TextBlock>
+                            <TextBlock TextWrapping="Wrap" Text="{Binding Description, StringFormat='Описание: {0}'}" />
+                            <TextBlock Text="{Binding Manufacturers.ManufacturerName, StringFormat='Производитель: {0}'}" />
+                            <TextBlock Text="{Binding Suppliers.SupplierName, StringFormat='Поставщик: {0}'}" />
+                            <WrapPanel Background="White" HorizontalAlignment="Left">
+                                <TextBlock Text="Цена: " Foreground="Black" />
+                                <TextBlock Text="{Binding Price, StringFormat={}{0:F2}}" Margin="0,0,5,0"
+                                           Foreground="Red" TextDecorations="Strikethrough"
+                                           Visibility="{Binding HasDiscount, Converter={StaticResource ShowIfTrue}}" />
+                                <TextBlock Foreground="Black" Text="{Binding FinalPrice, StringFormat={}{0:F2}}" />
+                            </WrapPanel>
+                            <TextBlock Text="{Binding Units.UnitName, StringFormat='Единица измерения: {0}'}" />
+                            <TextBlock Text="{Binding StockQuantity, StringFormat='Количество на складе: {0}'}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="Действующая скидка" TextWrapping="Wrap" TextAlignment="Center" />
+                            <TextBlock Text="{Binding Discount, StringFormat={}{0}%}" FontWeight="Bold" TextAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </ListView.ItemTemplate>
+    </ListView>
 </Window>

@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -22,7 +22,12 @@ namespace BikeShop
         public CatalogWindow()
         {
             InitializeComponent();
-            var products = Core.Context.Products.ToList();
+            var products = Core.Context.Products
+                .Include(product => product.Categories)
+                .Include(product => product.Manufacturers)
+                .Include(product => product.Suppliers)
+                .Include(product => product.Units)
+                .ToList();
             DataContext = products;
         }
     }
