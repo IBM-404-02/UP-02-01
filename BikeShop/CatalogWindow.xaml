@@ -15,6 +15,33 @@
             <TextBlock x:Name="UserNameText" VerticalAlignment="Center" Margin="0,0,12,0" />
             <Button Content="Выйти" Padding="12,4" Click="LogoutButton_Click" />
         </StackPanel>
+        <WrapPanel x:Name="CatalogTools" DockPanel.Dock="Top" Visibility="Collapsed" Margin="12,6">
+            <StackPanel Margin="0,0,12,0">
+                <Label Target="{Binding ElementName=SearchBox}" Content="Поиск товаров" />
+                <TextBox x:Name="SearchBox" Width="200" />
+            </StackPanel>
+            <StackPanel Margin="0,0,12,0">
+                <Label Target="{Binding ElementName=DiscountBox}" Content="Скидка" />
+                <ComboBox x:Name="DiscountBox" Width="135" SelectedIndex="0">
+                    <ComboBoxItem Content="Все диапазоны" />
+                    <ComboBoxItem Content="0–11,99%" />
+                    <ComboBoxItem Content="12–18,99%" />
+                    <ComboBoxItem Content="19% и более" />
+                </ComboBox>
+            </StackPanel>
+            <StackPanel>
+                <Label Target="{Binding ElementName=SortBox}" Content="Сортировка" />
+                <ComboBox x:Name="SortBox" Width="210" SelectedIndex="0">
+                    <ComboBoxItem Content="Исходный порядок" />
+                    <ComboBoxItem Content="Остаток по возрастанию" />
+                    <ComboBoxItem Content="Остаток по убыванию" />
+                    <ComboBoxItem Content="Цена по возрастанию" />
+                    <ComboBoxItem Content="Цена по убыванию" />
+                    <ComboBoxItem Content="Скидка по возрастанию" />
+                    <ComboBoxItem Content="Скидка по убыванию" />
+                </ComboBox>
+            </StackPanel>
+        </WrapPanel>
         <ListView ItemsSource="{Binding}" Margin="12" BorderThickness="0"
                   VirtualizingPanel.ScrollUnit="Pixel"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
