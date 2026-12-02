@@ -19,9 +19,12 @@ namespace BikeShop
     /// </summary>
     public partial class CatalogWindow : Window
     {
-        public CatalogWindow()
+        public CatalogWindow(Users user)
         {
             InitializeComponent();
+            UserNameText.Text = user == null
+                ? "Гость"
+                : $"{user.LastName} {user.FirstName} {user.Patronymic}".Trim();
             var products = Core.Context.Products
                 .Include(product => product.Categories)
                 .Include(product => product.Manufacturers)
@@ -29,6 +32,13 @@ namespace BikeShop
                 .Include(product => product.Units)
                 .ToList();
             DataContext = products;
+        }
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            var loginWindow = new MainWindow();
+            loginWindow.Show();
+            Close();
         }
     }
 }
