@@ -199,6 +199,10 @@
     <Resource Include="..\images\icon.ico"><Link>Assets\icon.ico</Link></Resource>
     <Resource Include="..\images\icon.png"><Link>Assets\icon.png</Link></Resource>
     <Page Include="ProductWindow.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Page Include="OrdersWindow.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="OrdersWindow.xaml.cs"><DependentUpon>OrdersWindow.xaml</DependentUpon></Compile>
+    <Page Include="OrderEditor.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="OrderEditor.xaml.cs"><DependentUpon>OrderEditor.xaml</DependentUpon></Compile>
     <Compile Include="ProductWindow.xaml.cs"><DependentUpon>ProductWindow.xaml</DependentUpon></Compile>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

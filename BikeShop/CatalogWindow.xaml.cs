@@ -37,6 +37,7 @@ namespace BikeShop
             if (role == "Менеджер" || role == "Администратор")
             {
                 CatalogTools.Visibility = Visibility.Visible;
+                OrdersButton.Visibility = Visibility.Visible;
                 SearchBox.TextChanged += CatalogOptionsChanged;
                 DiscountBox.SelectionChanged += CatalogOptionsChanged;
                 SortBox.SelectionChanged += CatalogOptionsChanged;
@@ -129,6 +130,13 @@ namespace BikeShop
             var loginWindow = new MainWindow();
             loginWindow.Show();
             Close();
+        }
+
+        private void Orders_Click(object sender, RoutedEventArgs e)
+        {
+            if (OrdersButton.Visibility != Visibility.Visible) return;
+            var window = new OrdersWindow(isAdmin, UserNameText.Text) { Owner = this };
+            window.ShowDialog();
         }
     }
 }
