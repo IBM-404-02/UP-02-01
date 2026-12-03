@@ -57,9 +57,17 @@ namespace BikeShop
 
         private void OpenCatalog(Users user)
         {
-            CatalogWindow catalogWindow = new CatalogWindow(user);
-            catalogWindow.Show();
-            Close();
+            try
+            {
+                CatalogWindow catalogWindow = new CatalogWindow(user);
+                catalogWindow.Show();
+                Close();
+            }
+            catch (System.Data.Entity.Core.EntityException)
+            {
+                MessageBox.Show(this, "Каталог не загрузился. Проверь подключение и выполнение db/add_product_id.sql в BikeShop.",
+                    "Ошибка загрузки", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
        

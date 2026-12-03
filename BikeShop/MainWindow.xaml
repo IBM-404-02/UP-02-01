@@ -5,12 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BikeShop"
         mc:Ignorable="d"
-        Title="Вход в BikeShop" Height="450" Width="800" FontFamily="Arial">
+        Title="Вход в BikeShop" Icon="/Assets/icon.ico" Height="450" Width="800" FontFamily="Arial">
     <Grid>
         <StackPanel Width="280"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center">
 
+            <Image Source="/Assets/icon.png" Height="68" Stretch="Uniform" Margin="0,0,0,10" />
             <TextBlock Text="Вход в BikeShop"
                        FontSize="24"
                        Margin="0,0,0,20" />
@@ -23,7 +24,7 @@
             <PasswordBox x:Name="LoginPasswordBox"
                          Margin="0,4,0,16" />
 
-            <Button Content="Войти" 
+            <Button Content="Войти" Background="#4B0082" Foreground="White"
                     Padding="8"
                     Margin="0,0,0,8" 
                     Click="LoginButton_Click"/>

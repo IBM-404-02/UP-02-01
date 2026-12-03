@@ -20,7 +20,8 @@ namespace BikeShop
     /// </summary>
     public partial class CatalogWindow : Window
     {
-        private readonly List<Products> products;
+        private List<Products> products;
+        private readonly bool isAdmin;
 
         public CatalogWindow(Users user)
         {
@@ -28,20 +29,64 @@ namespace BikeShop
             UserNameText.Text = user == null
                 ? "Гость"
                 : $"{user.LastName} {user.FirstName} {user.Patronymic}".Trim();
-            products = Core.Context.Products
-                .Include(product => product.Categories)
-                .Include(product => product.Manufacturers)
-                .Include(product => product.Suppliers)
-                .Include(product => product.Units)
-                .ToList();
-            DataContext = products;
             string role = user?.Roles?.RoleName;
+            isAdmin = role == "Администратор";
+            if (isAdmin)
+                AddProductButton.Visibility = Visibility.Visible;
+            ReloadProducts();
             if (role == "Менеджер" || role == "Администратор")
             {
                 CatalogTools.Visibility = Visibility.Visible;
                 SearchBox.TextChanged += CatalogOptionsChanged;
                 DiscountBox.SelectionChanged += CatalogOptionsChanged;
                 SortBox.SelectionChanged += CatalogOptionsChanged;
+            }
+        }
+
+        private void ReloadProducts()
+        {
+            products = Core.Context.Products.AsNoTracking()
+                .Include(p => p.Categories).Include(p => p.Manufacturers)
+                .Include(p => p.Suppliers).Include(p => p.Units).ToList();
+            CatalogOptionsChanged(this, new RoutedEventArgs());
+        }
+
+        private void AddProduct_Click(object sender, RoutedEventArgs e)
+        {
+            OpenProduct(null);
+        }
+
+        private void Product_Click(object sender, MouseButtonEventArgs e)
+        {
+            var list = (ListView)sender;
+            var item = ItemsControl.ContainerFromElement(list, e.OriginalSource as DependencyObject) as ListViewItem;
+            if (item?.Content is Products product)
+                OpenProduct(product.Article);
+        }
+
+        private void Product_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter && ((ListView)sender).SelectedItem is Products product)
+                OpenProduct(product.Article);
+        }
+
+        private void OpenProduct(string article)
+        {
+            if (!isAdmin) return;
+            try
+            {
+                var window = new ProductWindow(article) { Owner = this };
+                if (window.ShowDialog() == true)
+                    ReloadProducts();
+            }
+            catch (System.Data.Entity.Core.EntityException)
+            {
+                MessageBox.Show(this, "Не удалось прочитать базу. Проверь подключение и обновление ProductId.",
+                    "Ошибка базы данных", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(this, ex.Message, "Товар недоступен", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 

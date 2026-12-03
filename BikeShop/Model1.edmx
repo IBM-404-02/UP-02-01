@@ -62,6 +62,7 @@
             <PropertyRef Name="Article" />
           </Key>
           <Property Name="Article" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="ProductId" Type="int" Nullable="false" />
           <Property Name="ProductName" Type="nvarchar" MaxLength="200" Nullable="false" />
           <Property Name="UnitId" Type="int" Nullable="false" />
           <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
@@ -364,6 +365,7 @@
             <PropertyRef Name="Article" />
           </Key>
           <Property Name="Article" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ProductId" Type="Int32" Nullable="false" />
           <Property Name="ProductName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="UnitId" Type="Int32" Nullable="false" />
           <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
@@ -671,6 +673,7 @@
             <EntityTypeMapping TypeName="BikeShopModel.Products">
               <MappingFragment StoreEntitySet="Products">
                 <ScalarProperty Name="Article" ColumnName="Article" />
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
                 <ScalarProperty Name="ProductName" ColumnName="ProductName" />
                 <ScalarProperty Name="UnitId" ColumnName="UnitId" />
                 <ScalarProperty Name="Price" ColumnName="Price" />

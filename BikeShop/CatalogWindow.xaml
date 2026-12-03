@@ -5,16 +5,19 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BikeShop"
         mc:Ignorable="d"
-        Title="Каталог велосипедов" Height="500" Width="850" FontFamily="Arial"
+        Title="Каталог велосипедов" Icon="/Assets/icon.ico" Height="500" Width="850" FontFamily="Arial"
         Language="ru-RU" Background="White">
     <Window.Resources>
         <ResourceDictionary Source="CatalogStyles.xaml" />
     </Window.Resources>
     <DockPanel>
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="12,8,12,0">
-            <TextBlock x:Name="UserNameText" VerticalAlignment="Center" Margin="0,0,12,0" />
+        <DockPanel DockPanel.Dock="Top" Background="#6A5ACD" LastChildFill="False">
+            <Image DockPanel.Dock="Left" Source="/Assets/icon.png" Height="40" Margin="12,4" Stretch="Uniform" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,4">
+            <TextBlock x:Name="UserNameText" Foreground="White" VerticalAlignment="Center" Margin="0,0,12,0" />
             <Button Content="Выйти" Padding="12,4" Click="LogoutButton_Click" />
-        </StackPanel>
+            </StackPanel>
+        </DockPanel>
         <WrapPanel x:Name="CatalogTools" DockPanel.Dock="Top" Visibility="Collapsed" Margin="12,6">
             <StackPanel Margin="0,0,12,0">
                 <Label Target="{Binding ElementName=SearchBox}" Content="Поиск товаров" />
@@ -42,7 +45,11 @@
                 </ComboBox>
             </StackPanel>
         </WrapPanel>
+        <Button x:Name="AddProductButton" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="12,4"
+                Padding="12,4" Background="#4B0082" Foreground="White" Visibility="Collapsed"
+                Content="Добавить товар" Click="AddProduct_Click" />
         <ListView ItemsSource="{Binding}" Margin="12" BorderThickness="0"
+                  MouseLeftButtonUp="Product_Click" KeyDown="Product_KeyDown"
                   VirtualizingPanel.ScrollUnit="Pixel"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListView.ItemTemplate>
@@ -54,7 +61,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="100" />
                             </Grid.ColumnDefinitions>
-                            <Image Source="{Binding PhotoPath}" Height="100" Stretch="Uniform" />
+                            <Image Source="{Binding PhotoImage}" Height="100" Stretch="Uniform" />
                             <StackPanel Grid.Column="1" Margin="12,0">
                                 <TextBlock FontWeight="Bold" TextWrapping="Wrap"><Run Text="{Binding Categories.CategoryName, Mode=OneWay}" /> | <Run Text="{Binding ProductName, Mode=OneWay}" /></TextBlock>
                                 <TextBlock TextWrapping="Wrap" Text="{Binding Description, StringFormat='Описание: {0}'}" />
