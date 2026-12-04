@@ -33,17 +33,27 @@ namespace BikeShop
 
             if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
             {
-                MessageBox.Show("Введите логин и пароль.");
+                MessageBox.Show(this, "Введите логин и пароль.", "Вход", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            var user = Core.Context.Users
-                .Include(item => item.Roles)
-                .FirstOrDefault(item => item.Login == login);
+            Users user;
+            try
+            {
+                user = Core.Context.Users.AsNoTracking().Include(item => item.Roles)
+                    .FirstOrDefault(item => item.Login == login);
+            }
+            catch (System.Data.Entity.Core.EntityException)
+            {
+                MessageBox.Show(this, "Не удалось проверить учётную запись. Проверь подключение к BikeShop и повтори вход.",
+                    "Ошибка подключения", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
 
             if (user == null || user.Password != password)
             {
-                MessageBox.Show("Неверный логин или пароль.");
+                MessageBox.Show(this, "Неверный логин или пароль. Проверь введённые данные.",
+                    "Вход", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 

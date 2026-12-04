@@ -17,6 +17,7 @@
                 <Setter Property="Background" Value="#483D8B" />
                 <Setter Property="TextElement.Foreground" Value="White" />
             </DataTrigger>
+            <!-- При совпадении условий отсутствие товара имеет приоритет над скидкой. -->
             <DataTrigger Binding="{Binding StockQuantity}" Value="0">
                 <Setter Property="Background" Value="Gray" />
                 <Setter Property="TextElement.Foreground" Value="Black" />

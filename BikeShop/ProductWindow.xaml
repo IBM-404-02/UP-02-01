@@ -11,6 +11,7 @@
         </WrapPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="0,0,8,0">
+                <!-- Новый ID назначается при сохранении. На форме он виден только у существующего товара. -->
                 <StackPanel x:Name="IdPanel">
                     <TextBlock Text="ID товара" />
                     <TextBox x:Name="IdBox" IsReadOnly="True" />

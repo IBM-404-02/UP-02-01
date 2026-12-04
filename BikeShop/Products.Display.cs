@@ -7,7 +7,18 @@ namespace BikeShop
     public partial class Products
     {
         public bool HasDiscount => Discount > 0;
-        public BitmapSource PhotoImage => ReadImage(PhotoPath);
+        public BitmapSource PhotoImage
+        {
+            get
+            {
+                try { return ReadImage(PhotoPath); }
+                catch (Exception ex) when (ex is IOException || ex is NotSupportedException ||
+                                           ex is FormatException || ex is UnauthorizedAccessException)
+                {
+                    return ReadImage(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", "picture.png"));
+                }
+            }
+        }
 
         internal static BitmapSource ReadImage(string path)
         {

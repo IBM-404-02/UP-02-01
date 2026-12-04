@@ -54,6 +54,7 @@
                   VirtualizingPanel.ScrollUnit="Pixel"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListView.ItemTemplate>
+                <!-- Источник привязок внутри карточки — один товар из списка. -->
                 <DataTemplate>
                     <Border Style="{StaticResource ProductCard}">
                         <Grid>

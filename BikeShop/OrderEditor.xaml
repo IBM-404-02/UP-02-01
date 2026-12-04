@@ -19,6 +19,7 @@
             <TextBlock Text="Состав заказа" FontWeight="Bold"/>
             <TextBlock Text="Выбери артикул в новой строке. Для удаления позиции выдели строку и нажми Delete." TextWrapping="Wrap" Margin="0,4"/>
         </StackPanel>
+        <!-- Строки редактируются в памяти до нажатия «Сохранить». -->
         <DataGrid x:Name="ItemsGrid" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True">
             <DataGrid.Columns>
                 <DataGridComboBoxColumn x:Name="ArticleColumn" Header="Артикул" Width="*"
