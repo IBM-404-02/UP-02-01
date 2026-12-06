@@ -1,0 +1,22 @@
+<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="sys" value="BikeShop — продажа велосипедов" style="fillColor=none;verticalAlign=top;fontStyle=1;fontSize=18;" vertex="1" parent="1"><mxGeometry x="210" y="15" width="490" height="655" as="geometry"/></mxCell>
+<mxCell id="a0" value="Гость" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontSize=15;" vertex="1" parent="1"><mxGeometry x="85" y="58" width="38" height="58" as="geometry"/></mxCell>
+<mxCell id="a1" value="Клиент" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontSize=15;" vertex="1" parent="1"><mxGeometry x="85" y="166" width="38" height="58" as="geometry"/></mxCell>
+<mxCell id="a2" value="Менеджер" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontSize=15;" vertex="1" parent="1"><mxGeometry x="85" y="313" width="38" height="58" as="geometry"/></mxCell>
+<mxCell id="a3" value="Администратор" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontSize=15;" vertex="1" parent="1"><mxGeometry x="85" y="527" width="38" height="58" as="geometry"/></mxCell>
+<mxCell id="u0" value="Просматривать каталог товаров" style="ellipse;whiteSpace=wrap;fontSize=15;" vertex="1" parent="1"><mxGeometry x="268" y="55" width="382" height="60" as="geometry"/></mxCell>
+<mxCell id="u1" value="Входить по логину и паролю" style="ellipse;whiteSpace=wrap;fontSize=15;" vertex="1" parent="1"><mxGeometry x="268" y="154" width="382" height="60" as="geometry"/></mxCell>
+<mxCell id="u2" value="Искать, фильтровать и сортировать товары" style="ellipse;whiteSpace=wrap;fontSize=15;" vertex="1" parent="1"><mxGeometry x="268" y="258" width="382" height="60" as="geometry"/></mxCell>
+<mxCell id="u3" value="Просматривать заказы" style="ellipse;whiteSpace=wrap;fontSize=15;" vertex="1" parent="1"><mxGeometry x="268" y="348" width="382" height="60" as="geometry"/></mxCell>
+<mxCell id="u4" value="Добавлять, изменять и удалять товары" style="ellipse;whiteSpace=wrap;fontSize=15;" vertex="1" parent="1"><mxGeometry x="268" y="480" width="382" height="60" as="geometry"/></mxCell>
+<mxCell id="u5" value="Добавлять, изменять и удалять заказы" style="ellipse;whiteSpace=wrap;fontSize=15;" vertex="1" parent="1"><mxGeometry x="268" y="580" width="382" height="60" as="geometry"/></mxCell>
+<mxCell id="e0" edge="1" parent="1" source="a0" target="u0" style="endArrow=none;"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e1" edge="1" parent="1" source="a1" target="u0" style="endArrow=none;"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" edge="1" parent="1" source="a1" target="u1" style="endArrow=none;"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" edge="1" parent="1" source="a2" target="u2" style="endArrow=none;"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" edge="1" parent="1" source="a2" target="u3" style="endArrow=none;"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" edge="1" parent="1" source="a3" target="u4" style="endArrow=none;"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e6" edge="1" parent="1" source="a3" target="u5" style="endArrow=none;"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e7" edge="1" parent="1" source="a2" target="a1" style="endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e8" edge="1" parent="1" source="a3" target="a2" style="endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel>
