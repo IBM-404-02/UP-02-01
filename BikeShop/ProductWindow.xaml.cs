@@ -106,7 +106,11 @@ namespace BikeShop
                     var product = db.Products.Find(key);
                     if (article == null)
                     {
-                        if (product != null) { Warn("Этот артикул уже используется. Введи другой."); return; }
+                        if (product != null)
+                        {
+                            Warn("Этот артикул уже используется. Введи другой.");
+                            return;
+                        }
                         // Блокировка защищает расчёт следующего номера при одновременном добавлении.
                         int id = db.Database.SqlQuery<int>(
                             "SELECT ISNULL(MAX(ProductId), 0) + 1 FROM dbo.Products WITH (UPDLOCK, HOLDLOCK)").Single();

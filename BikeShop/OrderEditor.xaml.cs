@@ -88,7 +88,11 @@ namespace BikeShop
                 }
                 quantities.Add(row.Article, quantity);
             }
-            if (quantities.Count == 0) { Warn("Добавь в заказ хотя бы один товар."); return; }
+            if (quantities.Count == 0)
+            {
+                Warn("Добавь в заказ хотя бы один товар.");
+                return;
+            }
 
             try
             {
@@ -97,7 +101,12 @@ namespace BikeShop
                     var order = orderId.HasValue
                         ? db.Orders.Include(o => o.OrderItems).SingleOrDefault(o => o.OrderId == orderId.Value)
                         : db.Orders.Add(new Orders());
-                    if (order == null) { Warn("Этот заказ уже удалён."); DialogResult = true; return; }
+                    if (order == null)
+                    {
+                        Warn("Этот заказ уже удалён.");
+                        DialogResult = true;
+                        return;
+                    }
                     order.StatusId = (int)StatusBox.SelectedValue;
                     order.PickupPointId = (int)PickupBox.SelectedValue;
                     order.UserId = (int)UserBox.SelectedValue;

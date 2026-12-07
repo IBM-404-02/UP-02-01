@@ -61,3 +61,8 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+*.pdf binary
+*.bak binary
+*.exe binary
+*.dll binary
