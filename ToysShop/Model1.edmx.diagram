@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="deecc07f9d3144b8bfe8fe8801693e56" Name="Diagram1">
+        <EntityTypeShape EntityType="ToysShopModel.Categories" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToysShopModel.Manufacturers" Width="1.5" PointX="0.75" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToysShopModel.OrderItems" Width="1.5" PointX="5.25" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToysShopModel.Orders" Width="1.5" PointX="3" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToysShopModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToysShopModel.PickupPoints" Width="1.5" PointX="0.75" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToysShopModel.Products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToysShopModel.Roles" Width="1.5" PointX="1.5" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToysShopModel.Suppliers" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToysShopModel.Units" Width="1.5" PointX="0.75" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToysShopModel.Users" Width="1.5" PointX="0.75" PointY="18.25" IsExpanded="true" />
+        <AssociationConnector Association="ToysShopModel.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="ToysShopModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="ToysShopModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="ToysShopModel.FK_OrderItems_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="ToysShopModel.FK_Orders_OrderStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="ToysShopModel.FK_Orders_PickupPoints" ManuallyRouted="false" />
+        <AssociationConnector Association="ToysShopModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="ToysShopModel.FK_Products_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="ToysShopModel.FK_Products_Units" ManuallyRouted="false" />
+        <AssociationConnector Association="ToysShopModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

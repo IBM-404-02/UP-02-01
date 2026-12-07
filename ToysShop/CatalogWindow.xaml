@@ -1,0 +1,61 @@
+﻿<Window x:Class="ToysShop.CatalogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ToysShop"
+        mc:Ignorable="d"
+        Title="Каталог игрушек" Icon="/Assets/icon.ico" Height="500" Width="850" FontFamily="Arial"
+        Language="ru-RU" Background="White">
+    <Window.Resources>
+        <ResourceDictionary Source="CatalogStyles.xaml" />
+    </Window.Resources>
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Background="#F5DEB3" LastChildFill="False">
+            <Image DockPanel.Dock="Left" Source="/Assets/icon.png" Height="40" Margin="12,4" Stretch="Uniform" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,4">
+            <TextBlock x:Name="RoleText" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <TextBlock x:Name="UserNameText" Foreground="Black" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <Button Content="Выйти" Padding="12,4" Click="LogoutButton_Click" />
+            </StackPanel>
+        </DockPanel>
+        <ListView ItemsSource="{Binding}" Margin="12" BorderThickness="0"
+                  VirtualizingPanel.ScrollUnit="Pixel"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListView.ItemTemplate>
+                <!-- Источник привязок внутри карточки — один товар из списка. -->
+                <DataTemplate>
+                    <Border Style="{StaticResource ProductCard}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="125" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="100" />
+                            </Grid.ColumnDefinitions>
+                            <Image Source="{Binding PhotoImage}" Height="100" Stretch="Uniform" />
+                            <StackPanel Grid.Column="1" Margin="12,0">
+                                <TextBlock FontWeight="Bold" TextWrapping="Wrap"><Run Text="{Binding Categories.CategoryName, Mode=OneWay}" /> | <Run Text="{Binding ProductName, Mode=OneWay}" /></TextBlock>
+                                <TextBlock TextWrapping="Wrap" Text="{Binding Description, StringFormat='Описание: {0}'}" />
+                                <TextBlock Text="{Binding Manufacturers.ManufacturerName, StringFormat='Производитель: {0}'}" />
+                                <TextBlock Text="{Binding Suppliers.SupplierName, StringFormat='Поставщик: {0}'}" />
+                                <WrapPanel Background="White" HorizontalAlignment="Left">
+                                    <TextBlock Text="Цена: " Foreground="Black" />
+                                    <TextBlock Text="{Binding Price, StringFormat={}{0:F2}}" Margin="0,0,5,0"
+                                               Foreground="Red" TextDecorations="Strikethrough"
+                                               Visibility="{Binding HasDiscount, Converter={StaticResource ShowIfTrue}}" />
+                                    <TextBlock Foreground="Black" Text="{Binding FinalPrice, StringFormat={}{0:F2}}" />
+                                </WrapPanel>
+                                <TextBlock Text="{Binding Units.UnitName, StringFormat='Единица измерения: {0}'}" />
+                                <TextBlock Text="{Binding StockQuantity, StringFormat='Количество на складе: {0}'}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                <TextBlock Text="Действующая скидка" TextWrapping="Wrap" TextAlignment="Center" />
+                                <TextBlock Text="{Binding Discount, StringFormat={}{0}%}" FontWeight="Bold" TextAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </DockPanel>
+</Window>
