@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace BikeShop.Properties
+namespace ToysShop.Properties
 {
 
 
