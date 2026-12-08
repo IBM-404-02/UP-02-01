@@ -19,7 +19,31 @@
             <Button Content="Выйти" Padding="12,4" Click="LogoutButton_Click" />
             </StackPanel>
         </DockPanel>
-        <ListView ItemsSource="{Binding}" Margin="12" BorderThickness="0"
+        <!-- Поиск, поставщик и сортировка применяются к одному списку товаров. -->
+        <WrapPanel x:Name="CatalogTools" DockPanel.Dock="Top" Visibility="Collapsed" Margin="12,6">
+            <StackPanel Margin="0,0,12,0">
+                <Label Target="{Binding ElementName=SearchBox}" Content="Поиск товаров" />
+                <TextBox x:Name="SearchBox" Width="200" />
+            </StackPanel>
+            <StackPanel Margin="0,0,12,0">
+                <Label Target="{Binding ElementName=SupplierBox}" Content="Поставщик" />
+                <ComboBox x:Name="SupplierBox" MinWidth="150" />
+            </StackPanel>
+            <StackPanel>
+                <Label Target="{Binding ElementName=SortBox}" Content="Сортировка" />
+                <ComboBox x:Name="SortBox" Width="210" SelectedIndex="0">
+                    <ComboBoxItem Content="Исходный порядок" />
+                    <ComboBoxItem Content="Остаток по возрастанию" />
+                    <ComboBoxItem Content="Остаток по убыванию" />
+                    <ComboBoxItem Content="Цена по возрастанию" />
+                    <ComboBoxItem Content="Цена по убыванию" />
+                </ComboBox>
+            </StackPanel>
+        </WrapPanel>
+        <Button x:Name="AddProductButton" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="12,4"
+                Padding="12,4" Background="#DEB887" Foreground="Black" Visibility="Collapsed"
+                Content="Добавить товар" Click="AddProduct_Click" />
+        <ListView MouseLeftButtonUp="Product_Click" KeyDown="Product_KeyDown" ItemsSource="{Binding}" Margin="12" BorderThickness="0"
                   VirtualizingPanel.ScrollUnit="Pixel"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListView.ItemTemplate>

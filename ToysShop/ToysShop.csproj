@@ -67,6 +67,8 @@
       <DependentUpon>CatalogWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Products.Display.cs" />
+    <Page Include="ProductWindow.xaml" />
+    <Compile Include="ProductWindow.xaml.cs"><DependentUpon>ProductWindow.xaml</DependentUpon></Compile>
     <Page Include="CatalogStyles.xaml" />
     <Compile Include="Categories.cs">
       <DependentUpon>Model1.tt</DependentUpon>
