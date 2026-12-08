@@ -32,6 +32,7 @@ namespace ToysShop
             if (role == "Менеджер" || role == "Администратор")
             {
                 CatalogTools.Visibility = Visibility.Visible;
+                OrdersButton.Visibility = Visibility.Visible;
                 var suppliers = Core.Context.Suppliers.OrderBy(s => s.SupplierName)
                     .Select(s => s.SupplierName).ToList();
                 suppliers.Insert(0, "Все поставщики");
@@ -126,6 +127,13 @@ namespace ToysShop
                 product.Categories?.CategoryName, product.Manufacturers?.ManufacturerName,
                 product.Suppliers?.SupplierName, product.Units?.UnitName, product.Photo);
             return words.All(word => text.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        private void Orders_Click(object sender, RoutedEventArgs e)
+        {
+            if (OrdersButton.Visibility != Visibility.Visible) return;
+            var orders = new OrdersWindow(isAdmin, UserNameText.Text) { Owner = this };
+            orders.ShowDialog();
         }
 
         private void LogoutButton_Click(object sender, RoutedEventArgs e)

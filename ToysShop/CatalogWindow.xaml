@@ -16,6 +16,7 @@
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,4">
             <TextBlock x:Name="RoleText" VerticalAlignment="Center" Margin="0,0,12,0" />
             <TextBlock x:Name="UserNameText" Foreground="Black" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <Button x:Name="OrdersButton" Content="Заказы" Visibility="Collapsed" Click="Orders_Click" Margin="0,0,8,0" Padding="12,4" />
             <Button Content="Выйти" Padding="12,4" Click="LogoutButton_Click" />
             </StackPanel>
         </DockPanel>
